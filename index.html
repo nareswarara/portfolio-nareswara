@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nareswara Lintang Kirana — UI/UX Designer &amp; UX Researcher</title>
+<meta name="description" content="Portfolio of Nareswara Lintang Kirana, a UI/UX designer and UX researcher based in Jakarta. Researching the why, designing the how.">
+<meta property="og:title" content="Nareswara Lintang Kirana — UI/UX Designer & UX Researcher">
+<meta property="og:description" content="Researching the why, designing the how.">
+<meta property="og:image" content="images/candid.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%239E5A68%22/><text x=%2250%22 y=%2266%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22>N</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&amp;family=Instrument+Serif:ital@1&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#262322}a:hover{color:#9E5A68}
+@keyframes badgeSway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes stickerFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+@media (prefers-reduced-motion: reduce){.marquee,.floaty,.sway{animation:none !important}}
+/* ===== Project archive: bento cards + filter chips + file pop-up ===== */
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(28px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchip{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid #E7E5E2;background:#FFFFFF;font:inherit;font-weight:600;font-size:14px;color:#262322;cursor:pointer;white-space:nowrap;transition:border-color .2s,background .2s,color .2s}
+.pchip:hover{border-color:#262322}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.pbig{grid-row:span 2}
+.pcard{display:flex;flex-direction:column;gap:16px;padding:14px;border:1px solid #E7E5E2;border-radius:28px;background:#FFFFFF;cursor:pointer;text-align:left;font:inherit;color:#262322;box-shadow:0 1px 2px rgba(38,35,34,.04);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;animation:cardIn .55s cubic-bezier(.2,.8,.2,1) backwards}
+.pcard:nth-child(2){animation-delay:.08s}.pcard:nth-child(3){animation-delay:.16s}
+.pcard:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 24px 48px -20px rgba(38,35,34,.3)}
+.pcard:focus-visible{outline:2px solid #9E5A68;outline-offset:4px}
+.pcover{position:relative;flex:1;min-height:240px;border-radius:20px;overflow:hidden;background:#F2F1EF}
+.pbig .pcover{min-height:420px}
+.pcover-in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;color:#5F5A57;font-size:14px;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pcard:hover .pcover-in{transform:scale(1.05)}
+.psticker{position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:999px;background:#9E5A68;color:#FFFFFF;font-size:12px;font-weight:700;letter-spacing:.12em;transform:rotate(-6deg);box-shadow:0 6px 14px rgba(158,90,104,.35)}
+.pnew{position:absolute;top:16px;right:16px;padding:5px 14px;border-radius:999px;background:#FFFFFF;border:1.5px dashed #262322;font-family:'Instrument Serif',serif;font-style:italic;font-size:17px;transform:rotate(5deg)}
+.pfoot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:4px 8px 6px}
+.ptags{display:flex;flex-wrap:wrap;gap:6px}
+.ptag{padding:4px 10px;border-radius:999px;background:#F2F1EF;font-size:12px;font-weight:600;color:#44403D}
+.ptitle{font-family:'Fraunces',serif;font-weight:600;font-size:26px;line-height:1.1}
+.pbig .ptitle{font-size:34px}
+.pyear{font-size:13px;color:#75706C}
+.ptrack{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:calc((100% - 20px) / 2);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px 6px 26px;margin:-10px -6px 0}
+.ptrack::-webkit-scrollbar{display:none}
+.ptrack > .pcard:nth-child(4n+1){scroll-snap-align:start}
+.ptrack .pcover{min-height:220px}
+.pnav{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pnavbtn{width:48px;height:48px;border-radius:50%;border:1.5px solid #262322;background:#FFFFFF;color:#262322;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s}
+.pnavbtn:hover{background:#262322;color:#FFFFFF}
+.pbar{width:120px;height:4px;border-radius:999px;background:#E7E5E2;overflow:hidden}
+/* ===== Competition milestones ===== */
+.mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#E7E5E2;border:1px solid #E7E5E2;border-radius:22px;overflow:hidden}
+.mstats > div{background:#FFFFFF;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
+.mstat-n{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(36px,4vw,56px);line-height:1;letter-spacing:-.02em}
+.mstat-k{font-size:11px;font-weight:600;letter-spacing:.14em;color:#75706C}
+/* winding road: the line draws itself and each stop pops up as you scroll */
+.mjourney{position:relative;height:720px}
+.mroadsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mk{position:absolute;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:1;transition:opacity .5s ease,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.mk:hover{z-index:3}
+.mk-bub{width:176px;box-sizing:border-box;padding:10px 12px 12px;border:1px solid #E7E5E2;border-radius:16px;background:#FFFFFF;box-shadow:0 12px 28px -16px rgba(38,35,34,.3);display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;transition:transform .3s cubic-bezier(.3,1.4,.5,1),border-color .2s}
+.mk:hover .mk-bub{transform:translateY(-6px) rotate(-1.5deg);border-color:#262322}
+.mk-date{font-size:10px;font-weight:600;letter-spacing:.14em;color:#75706C}
+.mk-name{font-family:'Fraunces',serif;font-weight:600;font-size:15px;line-height:1.15}
+.mk-host{font-size:11px;line-height:1.3;color:#5F5A57}
+.mk-place{margin-top:5px;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.1em;white-space:nowrap}
+.mp1{background:#9E5A68;color:#FFFFFF}
+.mp2{background:#262322;color:#FFFFFF}
+.mp3{border:1.5px solid #262322;color:#262322}
+.mk-pin{display:block;width:18px;height:18px;box-sizing:border-box;border-radius:50%;background:#262322;border:3px solid #FFFFFF;box-shadow:0 0 0 2px #262322}
+.mk-pin.win{background:#9E5A68;box-shadow:0 0 0 2px #9E5A68,0 0 0 8px rgba(158,90,104,.16)}
+.mstart{position:absolute;left:0;top:20.83%;transform:translateY(-50%);padding:5px 12px;border-radius:999px;background:#262322;color:#FFFFFF;font-size:10px;font-weight:700;letter-spacing:.14em}
+.mendtag{position:absolute;right:0;top:84.72%;transform:translate(0,22px);font-family:'Instrument Serif',serif;font-style:italic;font-size:20px;color:#9E5A68;transition:opacity .6s ease .3s}
+/* swipeable card stack */
+.mstage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center}
+.mside{display:flex;flex-direction:column;gap:20px}
+.mcount{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(84px,10vw,144px);line-height:.85;letter-spacing:-.04em}
+.mcount small{font-size:.26em;letter-spacing:0;color:#75706C;margin-left:8px}
+.mpanel{position:relative;border-radius:36px;background:#F4ECEC;padding:40px 24px 56px;display:flex;justify-content:center;overflow:hidden}
+.mstack{position:relative;width:min(340px,100%);height:400px;touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}
+.mstack:active{cursor:grabbing}
+.mc{position:absolute;inset:0;box-sizing:border-box;padding:16px 18px 18px;border-radius:30px;background:#FFFFFF;box-shadow:0 30px 60px -24px rgba(38,35,34,.35);display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s ease;will-change:transform}
+.mc-top{display:flex;align-items:center;gap:12px;padding-right:76px}
+.mc-badge{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:600;font-size:16px;background:#262322;color:#FFFFFF}
+.mc-badge.win{background:#9E5A68}
+.mc-host{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.mc-host b{font-size:14px;font-weight:600}
+.mc-host span{font-size:12px;color:#75706C}
+.mc-stick{position:absolute;top:22px;right:18px;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.1em;transform:rotate(6deg);white-space:nowrap}
+.mc-photo{position:relative;flex:0 0 auto;height:168px;margin:-6px -8px 14px;border-radius:20px;overflow:hidden;background:#F2F1EF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#5F5A57;text-align:center}
+.mc-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
+.mc-name{margin:14px 0 12px;text-align:left;font-family:'Fraunces',serif;font-weight:600;font-size:clamp(24px,2.4vw,28px);line-height:1.1;letter-spacing:-.015em;padding:0 4px}
+.mc-meta{margin-top:auto;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:#75706C}
+.mc-meta span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.mc-meta i{flex:1;height:1.5px;border-radius:1px;background:#E7E5E2}
+.parrow{flex:0 0 auto;width:48px;height:48px;border-radius:50%;background:#262322;color:#FFFFFF;display:flex;align-items:center;justify-content:center;transition:transform .4s cubic-bezier(.3,1.4,.5,1),background .25s}
+.pcard:hover .parrow{transform:rotate(-45deg);background:#9E5A68}
+.pmodal{position:fixed;inset:0;z-index:100;background:rgba(38,35,34,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;animation:fadeIn .25s ease}
+.ppanel{position:relative;width:100%;max-width:880px;max-height:88vh;overflow:auto;background:#FFFFFF;border-radius:28px;box-shadow:0 40px 80px rgba(0,0,0,.25);animation:popIn .45s cubic-bezier(.2,.9,.25,1.1)}
+.pclose{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:none;background:#FFFFFF;box-shadow:0 4px 12px rgba(0,0,0,.12);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#262322}
+.pm-cover{position:relative;aspect-ratio:16 / 8;background:#F2F1EF;display:flex;align-items:center;justify-content:center;color:#5F5A57;font-size:14px}
+.pm-body{padding:28px 32px 32px;display:flex;flex-direction:column;gap:22px}
+.pm-title{margin:0;font-family:'Fraunces',serif;font-weight:600;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.015em}
+.pm-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#E7E5E2;border:1px solid #E7E5E2;border-radius:16px;overflow:hidden}
+.pm-meta > div{background:#FFFFFF;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.pm-k{font-size:11px;font-weight:600;letter-spacing:.14em;color:#75706C}
+.pm-story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pm-story p{margin:6px 0 0;font-size:15px;line-height:1.55;color:#44403D}
+.pm-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pm-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 20px;border-radius:999px;font:inherit;font-weight:600;font-size:13px;letter-spacing:.08em;text-decoration:none;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.pcard,.pmodal,.ppanel{animation:none !important}.pcard,.pcover-in,.parrow{transition:none !important}}
+@media (max-width: 999px){
+.pgrid{grid-template-columns:minmax(0,1fr)}
+.pbig{grid-row:auto}
+.pbig .pcover,.pcover{min-height:220px}
+.pbig .ptitle{font-size:28px}
+.pchips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+.pchips::-webkit-scrollbar{display:none}
+.pmodal{padding:0;align-items:flex-end}
+.ppanel{max-width:none;max-height:92vh;border-radius:24px 24px 0 0;animation:sheetUp .4s cubic-bezier(.2,.9,.25,1)}
+.pm-body{padding:22px 20px 28px}
+.pm-meta,.pm-story{grid-template-columns:minmax(0,1fr)}
+.ptrack{grid-template-rows:auto;grid-auto-columns:84%;gap:14px;margin:-10px -20px 0;padding:10px 20px 24px;scroll-padding:0 20px}
+.ptrack > .pcard{scroll-snap-align:start}
+.mjourney{height:auto;display:flex;flex-direction:column;gap:12px;padding-left:36px}
+.mjourney::before{content:'';position:absolute;left:10px;top:8px;bottom:8px;width:2px;border-radius:2px;background:#E7E5E2}
+.mroadsvg,.mstart{display:none}
+.mk{position:relative !important;left:auto !important;top:auto !important;transform:none !important;align-items:stretch}
+.mk-bub{width:100%;align-items:flex-start;text-align:left}
+.mk:hover .mk-bub{transform:none}
+.mk-pin{position:absolute;left:-35px;top:50%;margin-top:-9px}
+.mk-place{align-self:flex-start}
+.mendtag{position:relative;right:auto;top:auto;transform:none;padding-top:4px}
+.mstage{grid-template-columns:minmax(0,1fr);gap:28px}
+.mpanel{order:-1;padding:40px 16px 56px;border-radius:28px}
+.mstack{height:380px}
+.mc-photo{height:150px}
+.mcount{font-size:72px}
+}
+@media (max-width: 640px){
+header{padding:16px 20px !important}
+header > a{font-size:18px !important;max-width:60%;line-height:1.2}
+nav[aria-label="Main"] a:not(:last-child){display:none !important}
+#home{padding:32px 20px 72px !important;gap:40px !important}
+.heroCard{margin-top:0 !important}
+#work{padding:80px 20px !important}
+#milestones{padding:80px 20px !important}
+#experience{padding:80px 20px !important;gap:28px !important}
+#about{padding-top:80px !important}
+#about > div:first-child{padding:0 20px !important;gap:56px !important}
+#about > div:first-child > div:first-child{margin:0 auto}
+#about > div:last-child{margin-top:72px !important;padding:14px 0 !important}
+.marquee{font-size:22px !important}
+#contact{padding:88px 20px 28px !important}
+#contact > div > div:last-child{margin-top:56px !important}
+}
+</style>
+
+<style>html{scroll-behavior:smooth}body{-webkit-font-smoothing:antialiased}</style>
+</head>
+<body>
+<template id="dc-template">
+<div style="background: #FFFFFF; color: #262322; font-family: 'DM Sans', system-ui, sans-serif; font-size: 16px; line-height: 1.6; min-height: 100vh">
+
+  <!-- HEADER -->
+  <header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; align-items: center; justify-content: flex-end; gap: 16px">
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+      <a href="#work" style="padding: 10px 14px; text-decoration: none; font-weight: 500">Work</a>
+      <a href="#experience" style="padding: 10px 14px; text-decoration: none; font-weight: 500">Experience</a>
+      <a href="#about" style="padding: 10px 14px; text-decoration: none; font-weight: 500">About</a>
+      <a href="#" aria-label="LinkedIn" style="width: 44px; height: 44px; box-sizing: border-box; border: 1.5px solid #262322; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #262322; text-decoration: none"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"></path></svg></a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 120px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
+    <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+      <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.14em; color: {{accent}}">UI/UX DESIGNER · BASED IN JAKARTA</p>
+      <h1 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(42px, 6vw, 80px); line-height: 1.04; letter-spacing: -0.015em">Researching the <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: {{accent}}">why</span>, designing the <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: {{accent}}">how</span>.</h1>
+      <p style="margin: 0; max-width: 540px; font-size: 18px; color: #5F5A57">Hi, I'm Nareswara, From asking "why?" to figuring out "how?" — that's where I do my thing.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <a href="#work" style="padding: 14px 26px; background: #262322; color: #FFFFFF; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 0.08em">VIEW WORK</a>
+        <a href="#about" style="padding: 14px 26px; border: 1.5px solid #262322; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 0.08em">ABOUT ME</a>
+      </div>
+    </div>
+
+    <!-- ID BADGE -->
+    <div class="heroCard" style="flex: 1 1 300px; display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: -72px">
+      <div class="sway" style="display: flex; flex-direction: column; align-items: center; transform-origin: top center; animation: badgeSway 5s ease-in-out infinite">
+        <!-- RIBBON STRAP -->
+        <div aria-hidden="true" style="width: 56px; height: 200px; background: #262322; border-radius: 0 0 4px 4px; box-shadow: inset 3px 0 0 rgba(255,255,255,0.12), inset -3px 0 0 rgba(0,0,0,0.2); display: flex; flex-direction: column; align-items: center; justify-content: space-evenly">
+          <svg width="18" height="18" viewBox="0 0 14 14"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#FFFFFF"></path></svg>
+          <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#FFFFFF"></circle></svg>
+          <svg width="16" height="16" viewBox="0 0 14 14"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#FFFFFF"></path></svg>
+          <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#FFFFFF"></circle></svg>
+        </div>
+        <!-- GOLD CLIP -->
+        <div aria-hidden="true" style="width: 64px; height: 36px; margin-top: -6px; border-radius: 10px; background: linear-gradient(180deg, #F4F4F3 0%, #D3D3D1 55%, #B8B8B5 100%); box-shadow: 0 3px 6px rgba(38,35,34,0.2); display: flex; align-items: center; justify-content: center">
+          <div style="width: 36px; height: 4px; border-radius: 2px; background: #9A9A97"></div>
+        </div>
+        <div aria-hidden="true" style="width: 14px; height: 14px; margin-top: -2px; border: 3px solid #BDBDBA; border-top: none; border-radius: 0 0 10px 10px"></div>
+
+        <!-- ID CARD (flips) -->
+        <button onClick="{{ flip }}" aria-label="Flip ID card" style="width: 320px; max-width: 100%; height: 450px; margin-top: -4px; padding: 0; border: none; background: transparent; cursor: pointer; perspective: 1200px; font: inherit; color: inherit">
+          <div style="{{ innerStyle }}">
+            <!-- FRONT -->
+            <div style="position: absolute; inset: 0; backface-visibility: hidden; border-radius: 22px; background: #FAFAFA; border: 1px solid #E7E5E2; box-shadow: 0 28px 56px rgba(38,35,34,0.16); overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box; text-align: left">
+              <div style="height: 92px; background: #F2F1EF; position: relative; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 24px 16px">
+                <div style="position: absolute; top: 12px; left: 50%; width: 64px; height: 10px; margin-left: -32px; border-radius: 6px; background: #FFFFFF"></div>
+                <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.16em; color: #9E5A68">PORTFOLIO PASS</span>
+                <svg aria-hidden="true" width="22" height="22" viewBox="0 0 14 14"><path d="M7 0l1.6 5.4L14 7l-5.4 1.6L7 14l-1.6-5.4L0 7l5.4-1.6z" fill="#9E5A68"></path></svg>
+              </div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 22px 24px 24px">
+                <span style="font-family: 'Fraunces', serif; font-weight: 600; font-size: 26px; line-height: 1.1">NARESWARA</span>
+                <div style="flex: 0 0 auto; width: 100%; height: 214px; box-sizing: border-box; border-radius: 14px; background: #E7E5E2; overflow: hidden; display: flex; align-items: flex-end; justify-content: center"><img src="images/me-cutout.png" alt="Portrait of Nareswara" style="height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: center bottom; display: block"></div>
+                <div style="display: flex; justify-content: center; align-items: center; text-align: center"><span style="font-weight: 600; font-size: 18px; color: #9E5A68">UI/UX Designer</span>
+                </div>
+              </div>
+            </div>
+            <!-- BACK -->
+            <div style="position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(180deg); border-radius: 22px; background: #262322; color: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; padding: 36px 28px 28px; box-sizing: border-box; text-align: left; box-shadow: 0 28px 56px rgba(38,35,34,0.16)">
+              <div style="display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 600; letter-spacing: 0.14em; font-size: 12px; color: rgb(240, 230, 230)">UI/UX DESIGNER</span>
+                <span style="font-family: Fraunces, serif; font-weight: 600; font-size: 28px; line-height: 1.15">Turning "what if" into "what works."</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px; font-weight: 500"><span><span style="font-family: inherit; font-size: inherit; font-style: inherit; font-variant-ligatures: inherit; font-variant-caps: inherit">nareswara.lintang@gmail.com</span></span>
+              </div>
+            </div>
+          </div>
+        </button>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #75706C">Click the ID card to flip</p>
+    </div>
+  </section>
+
+  <!-- PROJECT ARCHIVE: filter chips + bento cards + pop-up case file -->
+  <section id="work" style="background: #FAFAFA; padding: 112px 32px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #9E5A68">SELECTED WORK ✦ {{ countLabel }}</span>
+          <h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(34px, 4vw, 54px); letter-spacing: -0.015em">Project <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #9E5A68">archive</span></h2>
+        </div>
+        <div class="pchips" role="group" aria-label="Filter projects">
+          <button class="pchip" onClick="{{ fAll }}" style="{{ chipAll }}">All</button>
+          <button class="pchip" onClick="{{ fRes }}" style="{{ chipRes }}">UX Research</button>
+          <button class="pchip" onClick="{{ fUi }}" style="{{ chipUi }}">UI Design</button>
+          <button class="pchip" onClick="{{ fMob }}" style="{{ chipMob }}">Mobile</button>
+        </div>
+      </div>
+
+      <div class="ptrack" ref="{{ trackRef }}" onScroll="{{ onTrack }}">
+        <button class="pcard" onClick="{{ open1 }}" style="{{ card1 }}" aria-label="Open file 001">
+          <div class="pcover"><div class="pcover-in">[Project 1 cover image]</div><span class="psticker">FILE 001</span><span class="pnew">fresh drop ✦</span></div>
+          <div class="pfoot">
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <div class="ptags"><span class="ptag">UX Research</span><span class="ptag">Mobile App</span></div>
+              <span class="ptitle">[Project name]</span>
+              <span class="pyear">[2026] · tap to open the file</span>
+            </div>
+            <span class="parrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></span>
+          </div>
+        </button>
+        <button class="pcard" onClick="{{ open2 }}" style="{{ card2 }}" aria-label="Open file 002">
+          <div class="pcover"><div class="pcover-in">[Project 2 cover image]</div><span class="psticker">FILE 002</span></div>
+          <div class="pfoot">
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <div class="ptags"><span class="ptag">UI Design</span><span class="ptag">Branding</span></div>
+              <span class="ptitle">[Project name]</span>
+              <span class="pyear">[2025]</span>
+            </div>
+            <span class="parrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></span>
+          </div>
+        </button>
+        <button class="pcard" onClick="{{ open3 }}" style="{{ card3 }}" aria-label="Open file 003">
+          <div class="pcover"><div class="pcover-in">[Project 3 cover image]</div><span class="psticker">FILE 003</span></div>
+          <div class="pfoot">
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <div class="ptags"><span class="ptag">UX Research</span><span class="ptag">Web App</span></div>
+              <span class="ptitle">[Project name]</span>
+              <span class="pyear">[2025]</span>
+            </div>
+            <span class="parrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></span>
+          </div>
+        </button>
+        <button class="pcard" onClick="{{ open4 }}" style="{{ card4 }}" aria-label="Open file 004">
+          <div class="pcover"><div class="pcover-in">[Project 4 cover image]</div><span class="psticker">FILE 004</span></div>
+          <div class="pfoot">
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <div class="ptags"><span class="ptag">UX Research</span><span class="ptag">Usability Test</span></div>
+              <span class="ptitle">[Project name]</span>
+              <span class="pyear">[2025]</span>
+            </div>
+            <span class="parrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></span>
+          </div>
+        </button>
+        <button class="pcard" onClick="{{ open5 }}" style="{{ card5 }}" aria-label="Open file 005">
+          <div class="pcover"><div class="pcover-in">[Project 5 cover image]</div><span class="psticker">FILE 005</span></div>
+          <div class="pfoot">
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <div class="ptags"><span class="ptag">UI Design</span><span class="ptag">Mobile App</span></div>
+              <span class="ptitle">[Project name]</span>
+              <span class="pyear">[2025]</span>
+            </div>
+            <span class="parrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></span>
+          </div>
+        </button>
+        <button class="pcard" onClick="{{ open6 }}" style="{{ card6 }}" aria-label="Open file 006">
+          <div class="pcover"><div class="pcover-in">[Project 6 cover image]</div><span class="psticker">FILE 006</span></div>
+          <div class="pfoot">
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <div class="ptags"><span class="ptag">UX Research</span><span class="ptag">User Interviews</span></div>
+              <span class="ptitle">[Project name]</span>
+              <span class="pyear">[2024]</span>
+            </div>
+            <span class="parrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></span>
+          </div>
+        </button>
+        <button class="pcard" onClick="{{ open7 }}" style="{{ card7 }}" aria-label="Open file 007">
+          <div class="pcover"><div class="pcover-in">[Project 7 cover image]</div><span class="psticker">FILE 007</span></div>
+          <div class="pfoot">
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <div class="ptags"><span class="ptag">UI Design</span><span class="ptag">Design System</span></div>
+              <span class="ptitle">[Project name]</span>
+              <span class="pyear">[2024]</span>
+            </div>
+            <span class="parrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></span>
+          </div>
+        </button>
+        <button class="pcard" onClick="{{ open8 }}" style="{{ card8 }}" aria-label="Open file 008">
+          <div class="pcover"><div class="pcover-in">[Project 8 cover image]</div><span class="psticker">FILE 008</span></div>
+          <div class="pfoot">
+            <div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+              <div class="ptags"><span class="ptag">UI Design</span><span class="ptag">Mobile App</span></div>
+              <span class="ptitle">[Project name]</span>
+              <span class="pyear">[2024]</span>
+            </div>
+            <span class="parrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></span>
+          </div>
+        </button>
+      </div>
+
+      <!-- PAGE NAV -->
+      <div class="pnav">
+        <div style="display: flex; gap: 12px">
+        <button class="pnavbtn" onClick="{{ prevPage }}" aria-label="Previous projects"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 9H3M8 4L3 9l5 5"></path></svg></button>
+        <button class="pnavbtn" onClick="{{ nextPage }}" aria-label="Next projects"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></button>
+        </div>
+        
+        
+      </div>
+    </div>
+
+    <!-- CASE FILE POP-UP -->
+    <sc-if value="{{ modalOpen }}">
+      <div class="pmodal" onClick="{{ closeModal }}">
+        <div class="ppanel" role="dialog" aria-modal="true" aria-label="Project case file" onClick="{{ stop }}">
+          <button class="pclose" onClick="{{ closeModal }}" aria-label="Close file"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"></path></svg></button>
+
+          <sc-if value="{{ m1 }}">
+            <div class="pm-cover">[Project 1 cover image]<span class="psticker">FILE 001</span></div>
+            <div class="pm-body">
+              <div class="ptags"><span class="ptag">UX Research</span><span class="ptag">Mobile App</span><span class="ptag">[2025]</span></div>
+              <h3 class="pm-title">[Project name]</h3>
+              <div class="pm-meta">
+                <div><span class="pm-k">MY ROLE</span><b>[e.g. UX Researcher]</b></div>
+                <div><span class="pm-k">TIMELINE</span><b>[e.g. 6 weeks]</b></div>
+                <div><span class="pm-k">TOOLS</span><b>[e.g. Figma, Maze]</b></div>
+              </div>
+              <div class="pm-story">
+                <div><span class="pm-k">THE PROBLEM</span><p>[What wasn't working, and for whom.]</p></div>
+                <div><span class="pm-k">WHAT I DID</span><p>[Your process and key decisions.]</p></div>
+                <div><span class="pm-k">RESULT</span><p>[The outcome — a number if you have one.]</p></div>
+              </div>
+              <div class="pm-actions">
+                <a class="pm-btn" href="#" style="background: #262322; color: #FFFFFF">FULL CASE STUDY ↗</a>
+                <button class="pm-btn" onClick="{{ nextFile }}" style="border: 1.5px solid #262322; background: #FFFFFF; color: #262322">NEXT FILE →</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ m2 }}">
+            <div class="pm-cover">[Project 2 cover image]<span class="psticker">FILE 002</span></div>
+            <div class="pm-body">
+              <div class="ptags"><span class="ptag">UI Design</span><span class="ptag">Branding</span><span class="ptag">[2024]</span></div>
+              <h3 class="pm-title">[Project name]</h3>
+              <div class="pm-meta">
+                <div><span class="pm-k">MY ROLE</span><b>[e.g. UI Designer]</b></div>
+                <div><span class="pm-k">TIMELINE</span><b>[e.g. 4 weeks]</b></div>
+                <div><span class="pm-k">TOOLS</span><b>[e.g. Figma, Illustrator]</b></div>
+              </div>
+              <div class="pm-story">
+                <div><span class="pm-k">THE PROBLEM</span><p>[What wasn't working, and for whom.]</p></div>
+                <div><span class="pm-k">WHAT I DID</span><p>[Your process and key decisions.]</p></div>
+                <div><span class="pm-k">RESULT</span><p>[The outcome — a number if you have one.]</p></div>
+              </div>
+              <div class="pm-actions">
+                <a class="pm-btn" href="#" style="background: #262322; color: #FFFFFF">FULL CASE STUDY ↗</a>
+                <button class="pm-btn" onClick="{{ nextFile }}" style="border: 1.5px solid #262322; background: #FFFFFF; color: #262322">NEXT FILE →</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ m3 }}">
+            <div class="pm-cover">[Project 3 cover image]<span class="psticker">FILE 003</span></div>
+            <div class="pm-body">
+              <div class="ptags"><span class="ptag">UX Research</span><span class="ptag">Web App</span><span class="ptag">[2024]</span></div>
+              <h3 class="pm-title">[Project name]</h3>
+              <div class="pm-meta">
+                <div><span class="pm-k">MY ROLE</span><b>[e.g. UX Researcher]</b></div>
+                <div><span class="pm-k">TIMELINE</span><b>[e.g. 8 weeks]</b></div>
+                <div><span class="pm-k">TOOLS</span><b>[e.g. Figma, Notion]</b></div>
+              </div>
+              <div class="pm-story">
+                <div><span class="pm-k">THE PROBLEM</span><p>[What wasn't working, and for whom.]</p></div>
+                <div><span class="pm-k">WHAT I DID</span><p>[Your process and key decisions.]</p></div>
+                <div><span class="pm-k">RESULT</span><p>[The outcome — a number if you have one.]</p></div>
+              </div>
+              <div class="pm-actions">
+                <a class="pm-btn" href="#" style="background: #262322; color: #FFFFFF">FULL CASE STUDY ↗</a>
+                <button class="pm-btn" onClick="{{ nextFile }}" style="border: 1.5px solid #262322; background: #FFFFFF; color: #262322">NEXT FILE →</button>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ m4 }}">
+            <div class="pm-cover">[Project 4 cover image]<span class="psticker">FILE 004</span></div>
+            <div class="pm-body">
+              <div class="ptags"><span class="ptag">UX Research</span><span class="ptag">Usability Test</span><span class="ptag">[2025]</span></div>
+              <h3 class="pm-title">[Project name]</h3>
+              <div class="pm-meta"><div><span class="pm-k">MY ROLE</span><b>[Role]</b></div><div><span class="pm-k">TIMELINE</span><b>[Timeline]</b></div><div><span class="pm-k">TOOLS</span><b>[Tools]</b></div></div>
+              <div class="pm-story"><div><span class="pm-k">THE PROBLEM</span><p>[What wasn't working, and for whom.]</p></div><div><span class="pm-k">WHAT I DID</span><p>[Your process and key decisions.]</p></div><div><span class="pm-k">RESULT</span><p>[The outcome — a number if you have one.]</p></div></div>
+              <div class="pm-actions"><a class="pm-btn" href="#" style="background: #262322; color: #FFFFFF">FULL CASE STUDY ↗</a><button class="pm-btn" onClick="{{ nextFile }}" style="border: 1.5px solid #262322; background: #FFFFFF; color: #262322">NEXT FILE →</button></div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ m5 }}">
+            <div class="pm-cover">[Project 5 cover image]<span class="psticker">FILE 005</span></div>
+            <div class="pm-body">
+              <div class="ptags"><span class="ptag">UI Design</span><span class="ptag">Mobile App</span><span class="ptag">[2025]</span></div>
+              <h3 class="pm-title">[Project name]</h3>
+              <div class="pm-meta"><div><span class="pm-k">MY ROLE</span><b>[Role]</b></div><div><span class="pm-k">TIMELINE</span><b>[Timeline]</b></div><div><span class="pm-k">TOOLS</span><b>[Tools]</b></div></div>
+              <div class="pm-story"><div><span class="pm-k">THE PROBLEM</span><p>[What wasn't working, and for whom.]</p></div><div><span class="pm-k">WHAT I DID</span><p>[Your process and key decisions.]</p></div><div><span class="pm-k">RESULT</span><p>[The outcome — a number if you have one.]</p></div></div>
+              <div class="pm-actions"><a class="pm-btn" href="#" style="background: #262322; color: #FFFFFF">FULL CASE STUDY ↗</a><button class="pm-btn" onClick="{{ nextFile }}" style="border: 1.5px solid #262322; background: #FFFFFF; color: #262322">NEXT FILE →</button></div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ m6 }}">
+            <div class="pm-cover">[Project 6 cover image]<span class="psticker">FILE 006</span></div>
+            <div class="pm-body">
+              <div class="ptags"><span class="ptag">UX Research</span><span class="ptag">User Interviews</span><span class="ptag">[2024]</span></div>
+              <h3 class="pm-title">[Project name]</h3>
+              <div class="pm-meta"><div><span class="pm-k">MY ROLE</span><b>[Role]</b></div><div><span class="pm-k">TIMELINE</span><b>[Timeline]</b></div><div><span class="pm-k">TOOLS</span><b>[Tools]</b></div></div>
+              <div class="pm-story"><div><span class="pm-k">THE PROBLEM</span><p>[What wasn't working, and for whom.]</p></div><div><span class="pm-k">WHAT I DID</span><p>[Your process and key decisions.]</p></div><div><span class="pm-k">RESULT</span><p>[The outcome — a number if you have one.]</p></div></div>
+              <div class="pm-actions"><a class="pm-btn" href="#" style="background: #262322; color: #FFFFFF">FULL CASE STUDY ↗</a><button class="pm-btn" onClick="{{ nextFile }}" style="border: 1.5px solid #262322; background: #FFFFFF; color: #262322">NEXT FILE →</button></div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ m7 }}">
+            <div class="pm-cover">[Project 7 cover image]<span class="psticker">FILE 007</span></div>
+            <div class="pm-body">
+              <div class="ptags"><span class="ptag">UI Design</span><span class="ptag">Design System</span><span class="ptag">[2024]</span></div>
+              <h3 class="pm-title">[Project name]</h3>
+              <div class="pm-meta"><div><span class="pm-k">MY ROLE</span><b>[Role]</b></div><div><span class="pm-k">TIMELINE</span><b>[Timeline]</b></div><div><span class="pm-k">TOOLS</span><b>[Tools]</b></div></div>
+              <div class="pm-story"><div><span class="pm-k">THE PROBLEM</span><p>[What wasn't working, and for whom.]</p></div><div><span class="pm-k">WHAT I DID</span><p>[Your process and key decisions.]</p></div><div><span class="pm-k">RESULT</span><p>[The outcome — a number if you have one.]</p></div></div>
+              <div class="pm-actions"><a class="pm-btn" href="#" style="background: #262322; color: #FFFFFF">FULL CASE STUDY ↗</a><button class="pm-btn" onClick="{{ nextFile }}" style="border: 1.5px solid #262322; background: #FFFFFF; color: #262322">NEXT FILE →</button></div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ m8 }}">
+            <div class="pm-cover">[Project 8 cover image]<span class="psticker">FILE 008</span></div>
+            <div class="pm-body">
+              <div class="ptags"><span class="ptag">UI Design</span><span class="ptag">Mobile App</span><span class="ptag">[2024]</span></div>
+              <h3 class="pm-title">[Project name]</h3>
+              <div class="pm-meta"><div><span class="pm-k">MY ROLE</span><b>[Role]</b></div><div><span class="pm-k">TIMELINE</span><b>[Timeline]</b></div><div><span class="pm-k">TOOLS</span><b>[Tools]</b></div></div>
+              <div class="pm-story"><div><span class="pm-k">THE PROBLEM</span><p>[What wasn't working, and for whom.]</p></div><div><span class="pm-k">WHAT I DID</span><p>[Your process and key decisions.]</p></div><div><span class="pm-k">RESULT</span><p>[The outcome — a number if you have one.]</p></div></div>
+              <div class="pm-actions"><a class="pm-btn" href="#" style="background: #262322; color: #FFFFFF">FULL CASE STUDY ↗</a><button class="pm-btn" onClick="{{ nextFile }}" style="border: 1.5px solid #262322; background: #FFFFFF; color: #262322">NEXT FILE →</button></div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </sc-if>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" ref="{{ expRef }}" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+    <div style="{{ expHead }}">
+      <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #9E5A68">HOW IT'S GOING</span>
+      <h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(34px, 4vw, 54px); letter-spacing: -0.015em">Experience</h2>
+    </div>
+    <div style="flex: 999 1 560px; min-width: 0; position: relative; padding-left: 40px; display: flex; flex-direction: column">
+      <!-- TIMELINE (draws down as you scroll) -->
+      <div aria-hidden="true" style="position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; border-radius: 2px; background: #EEEDEB"></div>
+      <div aria-hidden="true" style="{{ expLine }}"></div>
+      <div style="{{ exp1 }}">
+        <span aria-hidden="true" style="{{ dot1 }}"></span>
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600; font-size: 22px; font-family: Fraunces, serif">UX Researcher Intern</span>
+          <span style="color: rgb(95, 90, 87)">PT Global Tiket Network (tiket.com)</span>
+        </div>
+        <span style="{{ stamp1 }}">AUG 2026 — PRESENT</span>
+      </div>
+      <div style="{{ exp2 }}">
+        <span aria-hidden="true" style="{{ dot2 }}"></span>
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Fraunces, serif; font-weight: 600; font-size: 22px">UI/UX Designer (Mobile) · Freelance</span>
+          <span style="color: rgb(95, 90, 87)">PT Suitmedia Kreasi Indonesia</span>
+        </div>
+        <span style="{{ stamp2 }}">JUN — SEP 2025</span>
+      </div>
+      <div style="{{ exp3 }}">
+        <span aria-hidden="true" style="{{ dot3 }}"></span>
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Fraunces, serif; font-weight: 600; font-size: 22px">UI/UX Designer (Mobile) · Intern</span>
+          <span style="color: rgb(95, 90, 87)">PT Suitmedia Kreasi Indonesia</span>
+        </div>
+        <span style="{{ stamp3 }}">FEB — JUN 2025</span>
+      </div>
+      <div style="{{ exp4 }}">
+        <span aria-hidden="true" style="{{ dot4 }}"></span>
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Fraunces, serif; font-weight: 600; font-size: 22px">S.Kom in Informatics Engineering</span>
+          <span style="color: rgb(95, 90, 87)">Universitas Brawijaya</span>
+        </div>
+        <span style="{{ stamp4 }}">GRADUATED 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETITION MILESTONES -->
+  <section id="milestones" ref="{{ msRef }}" style="background: #FFFFFF; border-top: 1px solid #E7E5E2; padding: 112px 32px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #9E5A68">THE JOURNEY SO FAR ✦</span>
+          <h2 style="margin: 0; font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(34px, 4vw, 54px); letter-spacing: -0.015em">Competition <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #9E5A68">milestones</span></h2>
+        </div>
+        <a href="#" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1.5px solid #262322; text-decoration: none; font-weight: 600; font-size: 14px; color: #262322">See certificates<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11L11 3M5 3h6v6"></path></svg></a>
+      </div>
+
+      <!-- SWIPEABLE CARD STACK -->
+      <div class="mstage">
+        <div class="mside">
+          <span class="mcount" aria-live="polite">{{ mCountTxt }}<small>/ 15</small></span>
+          <div class="pbar" style="width: 100%; max-width: 320px"><div style="{{ mProg }}"></div></div>
+          <p aria-live="polite" style="margin: 0; max-width: 380px; min-height: 60px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; line-height: 1.35; color: #262322">{{ mCaption }}</p>
+          <div style="display: flex; gap: 12px">
+            <button class="pnavbtn" onClick="{{ mPrevC }}" aria-label="Previous competition"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 9H3M8 4L3 9l5 5"></path></svg></button>
+            <button class="pnavbtn" onClick="{{ mNextC }}" aria-label="Next competition"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"></path></svg></button>
+          </div>
+        </div>
+
+        <div class="mpanel">
+          <div class="mstack" onPointerDown="{{ mDown }}" onPointerMove="{{ mMove }}" onPointerUp="{{ mUp }}" onPointerCancel="{{ mUp }}" onWheel="{{ mWheel }}">
+            <div class="mc" style="{{ c1 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge win">01</span><div class="mc-host"><b>Ahmad Dahlan University</b><span>Host campus</span></div></div><span class="mc-stick mp1">1ST ✦</span><h3 class="mc-name">Technology Days #12</h3><div class="mc-meta"><span>DEC 2023</span><i></i><span>1st place</span></div></div>
+            <div class="mc" style="{{ c2 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge win">02</span><div class="mc-host"><b>Caltex Polytechnic Riau</b><span>Host campus</span></div></div><span class="mc-stick mp1">1ST ✦</span><h3 class="mc-name">CUXION 2.0</h3><div class="mc-meta"><span>MAY 2024</span><i></i><span>1st place</span></div></div>
+            <div class="mc" style="{{ c3 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge win">03</span><div class="mc-host"><b>Tarumanagara University</b><span>Host campus</span></div></div><span class="mc-stick mp1">1ST ✦</span><h3 class="mc-name">I/O Festival</h3><div class="mc-meta"><span>JUN 2024</span><i></i><span>1st place</span></div></div>
+            <div class="mc" style="{{ c4 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge">04</span><div class="mc-host"><b>Diponegoro University</b><span>Host campus</span></div></div><span class="mc-stick mp2">2ND</span><h3 class="mc-name">Anforcom</h3><div class="mc-meta"><span>JUN 2024</span><i></i><span>2nd place</span></div></div>
+            <div class="mc" style="{{ c5 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge">05</span><div class="mc-host"><b>Jember University</b><span>Host campus</span></div></div><span class="mc-stick mp3">3RD</span><h3 class="mc-name">IT Convert</h3><div class="mc-meta"><span>SEP 2024</span><i></i><span>3rd place</span></div></div>
+            <div class="mc" style="{{ c6 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge win">06</span><div class="mc-host"><b>Caltex Polytechnic Riau</b><span>Host campus</span></div></div><span class="mc-stick mp1">1ST ✦</span><h3 class="mc-name">IT Olimpiade &amp; Fest XII</h3><div class="mc-meta"><span>SEP 2024</span><i></i><span>1st place</span></div></div>
+            <div class="mc" style="{{ c7 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge win">07</span><div class="mc-host"><b>Astra Polytechnic</b><span>Host campus</span></div></div><span class="mc-stick mp1">1ST ✦</span><h3 class="mc-name">Identitas</h3><div class="mc-meta"><span>OCT 2024</span><i></i><span>1st place</span></div></div>
+            <div class="mc" style="{{ c8 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge">08</span><div class="mc-host"><b>Udayana University</b><span>Host campus</span></div></div><span class="mc-stick mp2">2ND</span><h3 class="mc-name">Invention</h3><div class="mc-meta"><span>OCT 2024</span><i></i><span>2nd place</span></div></div>
+            <div class="mc" style="{{ c9 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge win">09</span><div class="mc-host"><b>President University</b><span>Host campus</span></div></div><span class="mc-stick mp1">1ST ✦</span><h3 class="mc-name">Technology Exploration</h3><div class="mc-meta"><span>OCT 2024</span><i></i><span>1st place</span></div></div>
+            <div class="mc" style="{{ c10 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge win">10</span><div class="mc-host"><b>Universitas Indonesia</b><span>Host campus</span></div></div><span class="mc-stick mp1">1ST ✦</span><h3 class="mc-name">VWO</h3><div class="mc-meta"><span>OCT 2024</span><i></i><span>1st place</span></div></div>
+            <div class="mc" style="{{ c11 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge win">11</span><div class="mc-host"><b>Sriwijaya University</b><span>Host campus</span></div></div><span class="mc-stick mp1">1ST ✦</span><h3 class="mc-name">Technology Festival</h3><div class="mc-meta"><span>NOV 2024</span><i></i><span>1st place</span></div></div>
+            <div class="mc" style="{{ c12 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge win">12</span><div class="mc-host"><b>Sriwijaya University</b><span>Host campus</span></div></div><span class="mc-stick mp1">1ST ✦</span><h3 class="mc-name">Srifoton</h3><div class="mc-meta"><span>NOV 2024</span><i></i><span>1st place</span></div></div>
+            <div class="mc" style="{{ c13 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge">13</span><div class="mc-host"><b>Sepuluh Nopember Institute of Technology</b><span>Host campus</span></div></div><span class="mc-stick mp2">2ND</span><h3 class="mc-name">Mage X</h3><div class="mc-meta"><span>NOV 2024</span><i></i><span>2nd place</span></div></div>
+            <div class="mc" style="{{ c14 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge win">14</span><div class="mc-host"><b>Telkom University</b><span>Host campus</span></div></div><span class="mc-stick mp1">1ST ✦</span><h3 class="mc-name">Aiscomp</h3><div class="mc-meta"><span>DEC 2024</span><i></i><span>1st place</span></div></div>
+            <div class="mc" style="{{ c15 }}"><div class="mc-photo"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>[Winning photo]</div><div class="mc-top"><span class="mc-badge">15</span><div class="mc-host"><b>Amikom University</b><span>Host campus</span></div></div><span class="mc-stick mp3">RU</span><h3 class="mc-name">Indoneris</h3><div class="mc-meta"><span>DEC 2024</span><i></i><span>2nd runner-up</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" ref="{{ aboutRef }}" style="background: #FAFAFA; padding: 120px 0 0; overflow: hidden">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 80px; align-items: center">
+
+      <!-- POLAROID WITH BOW -->
+      <div style="flex: 1 1 320px; max-width: 420px; position: relative; padding: 24px 28px 24px 8px">
+        <div aria-hidden="true" style="{{ aboutBack }}"></div>
+        <div style="{{ aboutPhoto }}">
+          <svg aria-hidden="true" width="26" height="64" viewBox="0 0 26 64" style="position: absolute; top: -26px; left: 50%; margin-left: -13px"><path d="M8 40V10a5 5 0 0 1 10 0v38a8 8 0 0 1-16 0V16" fill="none" stroke="#A9A9A6" stroke-width="3" stroke-linecap="round"></path></svg>
+          <div style="aspect-ratio: 1 / 1; border-radius: 3px; background: #F2F1EF; overflow: hidden"><img src="images/candid.jpg" alt="Nareswara standing in front of the tiket.com office sign" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+          <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 28px; line-height: 1.1; color: #262322; text-align: center">me, minus the Figma tabs</span>
+        </div>
+        <div style="{{ aboutSticker }}">
+          
+        </div>
+      </div>
+
+      <!-- STORY -->
+      <div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+        <span style="{{ aboutT0 }}">GET TO KNOW ME</span>
+        <h2 style="{{ aboutT1 }}">So, <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #9E5A68">who's</span> behind all this?</h2>
+        <p style="{{ aboutT2 }}">Hey, I'm Nareswara! A UI/UX Designer who loves turning curiosity into meaningful digital experiences.</p>
+        <p style="{{ aboutT3 }}">I'm all about creating designs that look good, feel right, and actually make sense for the people using them. I love the process just as much as the outcome — from digging into user problems to that little "aha!" moment when everything clicks. Always experimenting, learning, and finding new ways to make good things even better.</p>
+        <div style="{{ aboutCta }}">
+          <a href="#" style="padding: 14px 24px; background: #262322; color: #FFFFFF; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 0.08em">DOWNLOAD CV</a>
+          <a href="#contact" style="padding: 14px 8px; font-weight: 600; font-size: 15px; color: #9E5A68">Say hi →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILLS RIBBON -->
+    <div style="margin-top: 112px; background: #262322; color: #FFFFFF; overflow: hidden; padding: 22px 0">
+      <div class="marquee" style="display: flex; width: max-content; animation: marquee 30s linear infinite; font-family: 'Fraunces', serif; font-weight: 500; font-size: 28px; letter-spacing: 0.01em; white-space: nowrap">
+        <span style="padding: 0 28px">User Research</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span style="padding: 0 28px">Usability Testing</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span style="padding: 0 28px">User Interviews</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span style="padding: 0 28px">UI Design</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span style="padding: 0 28px">Mobile App Design</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span style="padding: 0 28px">Prototyping</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span style="padding: 0 28px">Design Systems</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span style="padding: 0 28px">Figma</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span style="padding: 0 28px">FigJam</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span style="padding: 0 28px">Maze</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span aria-hidden="true" style="padding: 0 28px">User Research</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span aria-hidden="true" style="padding: 0 28px">Usability Testing</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span aria-hidden="true" style="padding: 0 28px">User Interviews</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span aria-hidden="true" style="padding: 0 28px">UI Design</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span aria-hidden="true" style="padding: 0 28px">Mobile App Design</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span aria-hidden="true" style="padding: 0 28px">Prototyping</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span aria-hidden="true" style="padding: 0 28px">Design Systems</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span aria-hidden="true" style="padding: 0 28px">Figma</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span aria-hidden="true" style="padding: 0 28px">FigJam</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+        <span aria-hidden="true" style="padding: 0 28px">Maze</span><span aria-hidden="true" style="color: #E8E6E3">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background: #FFFFFF; padding: 128px 32px 40px">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+      <span style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #9E5A68">BEFORE YOU GO · LET'S CONNECT</span>
+      <h2 style="margin: 0; max-width: 900px; font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(42px, 6vw, 80px); line-height: 1.04; letter-spacing: -0.015em; color: #262322">Hope our paths cross. Let's create something <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #9E5A68">great</span>.</h2>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+        <a href="mailto:nareswara.lintang@gmail.com" style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px 14px 26px; background: #262322; color: #FFFFFF; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 0.08em">EMAIL ME<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11L11 3M5 3h6v6"></path></svg></a>
+        <a href="#" style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px 14px 26px; border: 1.5px solid #262322; color: #262322; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 0.08em">LINKEDIN<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11L11 3M5 3h6v6"></path></svg></a>
+      </div>
+      <div style="margin-top: 88px; padding-top: 20px; border-top: 1px solid #E7E5E2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #75706C"><span>© 2026 · NARESWARA LINTANG KIRANA</span>
+        <span>nareswara.lintang@gmail.com</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+</template>
+<div id="app"></div>
+<script>
+/* Tiny standalone runtime for this page: {{ hole }} bindings, events, refs, <sc-if>. */
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) {
+    Object.assign(this.state, typeof patch === 'function' ? patch(this.state) : patch);
+    if (this.__dc && !this.__dc.queued) { this.__dc.queued = true; queueMicrotask(() => { this.__dc.queued = false; this.__dc.render(); }); }
+  }
+  componentDidMount() {}
+  componentWillUnmount() {}
+}
+const DC = {
+  mount(Comp, root, tpl, props) {
+    const inst = new Comp(props);
+    const frag = tpl.content.cloneNode(true);
+    const HOLE = /\{\{\s*([\w$]+)\s*\}\}/g;
+    const ONE = /^\{\{\s*([\w$]+)\s*\}\}$/;
+    const attrB = [], textB = [], ifB = [], refs = [];
+    let vals = inst.renderVals();
+    const fill = (s) => s.replace(HOLE, (_, k) => { const v = vals[k]; return v == null || v === false ? '' : String(v); });
+    // <sc-if>: swap for anchor comments, children kept in a fragment
+    frag.querySelectorAll('sc-if').forEach((el) => {
+      const m = (el.getAttribute('value') || '').match(ONE);
+      const a = document.createComment('if');
+      const kids = document.createDocumentFragment();
+      while (el.firstChild) kids.appendChild(el.firstChild);
+      el.replaceWith(a);
+      ifB.push({ key: m ? m[1] : null, anchor: a, nodes: Array.from(kids.childNodes), frag: kids, on: false });
+    });
+    const walk = (node) => {
+      if (node.nodeType === 1) {
+        for (const at of Array.from(node.attributes)) {
+          if (!at.value.includes('{{')) continue;
+          const name = at.name, m = at.value.match(ONE);
+          if (name === 'ref' && m) { node.removeAttribute(name); refs.push([node, m[1]]); continue; }
+          if (name.startsWith('on') && m) {
+            node.removeAttribute(name);
+            const key = m[1];
+            node.addEventListener(name.slice(2), (e) => { const f = vals[key]; if (typeof f === 'function') f(e); }, { passive: name === 'onwheel' });
+            continue;
+          }
+          attrB.push({ node, name, tpl: at.value, last: null });
+        }
+      } else if (node.nodeType === 3 && node.nodeValue.includes('{{')) {
+        textB.push({ node, tpl: node.nodeValue, last: null });
+      }
+      for (const c of Array.from(node.childNodes)) walk(c);
+    };
+    walk(frag);
+    ifB.forEach((b) => b.nodes.forEach(walk));
+    const render = () => {
+      vals = inst.renderVals();
+      for (const b of attrB) { const v = fill(b.tpl); if (v !== b.last) { b.last = v; b.node.setAttribute(b.name, v); } }
+      for (const b of textB) { const v = fill(b.tpl); if (v !== b.last) { b.last = v; b.node.nodeValue = v; } }
+      for (const b of ifB) {
+        const on = !!vals[b.key];
+        if (on === b.on) continue;
+        b.on = on;
+        if (on) { const f = document.createDocumentFragment(); b.nodes.forEach((n) => f.appendChild(n)); b.anchor.parentNode.insertBefore(f, b.anchor.nextSibling); }
+        else b.nodes.forEach((n) => n.parentNode && n.parentNode.removeChild(n));
+      }
+    };
+    inst.__dc = { render, queued: false };
+    render();
+    root.appendChild(frag);
+    refs.forEach(([el, k]) => { const f = vals[k]; if (typeof f === 'function') f(el); });
+    inst.componentDidMount();
+    return inst;
+  }
+};
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { flipped: false, p: -1, q: 0, aboutSeen: false, mob: false, filter: 'all', open: 0, page: 0, mq2: 0, mi: 0, mdx: 0, mdrag: false, mdir: -1 };
+    this.trackEl = null;
+    this.workEl = null;
+    this.raf = null;
+  }
+  componentDidMount() {
+    this.onScroll = () => {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame(() => { this.raf = null; this.measure(); });
+    };
+    window.addEventListener('scroll', this.onScroll, true);
+    window.addEventListener('resize', this.onScroll);
+    this.measure();
+  }
+  componentWillUnmount() {
+    clearInterval(this.mtimer);
+    window.removeEventListener('scroll', this.onScroll, true);
+    window.removeEventListener('resize', this.onScroll);
+    if (this.raf) cancelAnimationFrame(this.raf);
+  }
+  stageH() { return Math.min(window.innerHeight, 860); }
+  measure() {
+    const mob = window.innerWidth < 1000;
+    if (mob !== this.state.mob) this.setState({ mob: mob });
+    const msEl = this.msEl;
+    if (msEl) {
+      const mr = msEl.getBoundingClientRect();
+      const mv = Math.max(0, Math.min(1, (window.innerHeight * 0.8 - mr.top) / (mr.height * 0.7)));
+      if (Math.abs(mv - this.state.mq2) > 0.01 || (mv === 1 && this.state.mq2 !== 1)) this.setState({ mq2: mv });
+    }
+    const ex = this.expEl;
+    if (ex) {
+      const er = ex.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const q = Math.max(0, Math.min(1, (vh * 0.85 - er.top) / (er.height * 0.8)));
+      if (Math.abs(q - this.state.q) > 0.01 || (q === 1 && this.state.q !== 1)) this.setState({ q: q });
+    }
+    const ab = this.aboutEl;
+    if (ab && !this.state.aboutSeen && ab.getBoundingClientRect().top < window.innerHeight * 0.75) this.setState({ aboutSeen: true });
+    const el = this.workEl;
+    if (!el || mob) return;
+    const r = el.getBoundingClientRect();
+    const total = r.height - this.stageH();
+    if (total <= 0 || window.innerHeight >= r.height) { if (this.state.p !== -1) this.setState({ p: -1 }); return; }
+    const p = Math.min(1, Math.max(0, -r.top / total));
+    if (Math.abs(p - this.state.p) > 0.002) this.setState({ p: p });
+  }
+  scrollToSeg(i) {
+    const el = this.workEl;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const total = r.height - this.stageH();
+    if (total <= 0) return;
+    const target = total * Math.min(1, i / 3 + 0.22);
+    window.scrollBy({ top: target + r.top, behavior: 'smooth' });
+  }
+  renderVals() {
+    const flipped = this.state.flipped;
+    const clamp = (v) => Math.max(0, Math.min(1, v));
+    const forcedMap = { 'file 1': 0.27, 'file 2': 0.6, 'file 3': 0.95 };
+    const forced = forcedMap[this.props.stage];
+    const p = forced != null ? forced : (this.state.p < 0 ? 0.27 : this.state.p);
+    const seg = Math.min(2, Math.floor(p * 3));
+    const t = Math.min(1, p * 3 - seg);
+    const front = seg + 1;
+    const ease = (v) => v * v * (3 - 2 * v);
+    const slide = seg === 0 ? 0 : seg - 1 + ease(clamp(t / 0.25));
+    const mob = this.state.mob;
+    const u = mob ? 1 : clamp((t - 0.3) / 0.45);
+    const uL = clamp(u * 2);
+    const uR = clamp(u * 2 - 1);
+    const c = mob ? 1 : clamp((t - 0.2) / 0.12);
+    const near = (n) => clamp(1 - Math.abs(n - 1 - slide));
+    const folder = (n) => {
+      const d = n - 1 - slide;
+      const a = near(n);
+      return 'position: absolute; left: 48px; right: 76px; top: ' + (158 + d * 150).toFixed(1) + 'px; transition: top 0.35s cubic-bezier(.2,.8,.2,1), transform 0.35s cubic-bezier(.2,.8,.2,1), opacity 0.35s ease; will-change: top, transform; z-index: ' + (10 - Math.round(Math.abs(d) * 3)) + '; display: flex; flex-direction: column; align-items: flex-start; padding: 0; border: none; background: transparent; cursor: pointer; text-align: left; font: inherit; color: #262322; transform-origin: left center; transform: translateX(' + (a * 18).toFixed(1) + 'px) scale(' + (0.88 + 0.12 * a).toFixed(3) + '); opacity: ' + (0.45 + 0.55 * a).toFixed(3);
+    };
+    const tab = (n) => 'width: 34%; height: 32px; transition: background 0.3s ease; background: ' + (near(n) > 0.5 ? '#F0E6E6' : '#EEEDEB') + '; border-radius: 14px 14px 0 0; display: flex; align-items: center; padding: 0 14px; box-sizing: border-box; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #262322';
+    const body = (n) => 'width: 100%; box-sizing: border-box; transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; gap: 6px; padding: 18px 22px; min-height: 120px; background-color: ' + (near(n) > 0.5 ? '#FFFFFF' : '#FAFAFA') + '; background-image: linear-gradient(#EEEDEB 1px, transparent 1px); background-size: 100% 24px; border-radius: 0 16px 16px 16px; border: 2px solid ' + (near(n) > 0.5 ? '#9E5A68' : '#E7E5E2') + '; box-shadow: ' + (near(n) > 0.5 ? '0 22px 40px rgba(38,35,34,0.16)' : '0 4px 10px rgba(38,35,34,0.05)');
+    const paper = 'position: relative; box-sizing: border-box; min-width: 0; padding: 26px 24px; background-color: #FAFAFA; background-image: linear-gradient(#F0EFED 1px, transparent 1px), linear-gradient(90deg, #F0EFED 1px, transparent 1px); background-size: 28px 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 40px rgba(38,35,34,0.1); backface-visibility: hidden; transition: transform 0.3s cubic-bezier(.2,.8,.2,1), opacity 0.3s ease; will-change: transform; ';
+    const seg4 = (i) => () => this.scrollToSeg(i);
+    const q = this.state.q;
+    const seen = this.state.aboutSeen;
+    const rv = (delay, from, to) => 'opacity: ' + (seen ? 1 : 0) + '; transform: ' + (seen ? (to || 'none') : from) + '; transition: opacity 0.7s ease ' + delay + 's, transform 0.9s cubic-bezier(.2,.9,.25,1.15) ' + delay + 's;';
+    const factBase = 'display: flex; flex-direction: column; justify-content: space-between; gap: 28px; min-height: 140px; box-sizing: border-box; padding: 20px 22px 22px; background: #FFFFFF; ';
+    const on = (i) => q * 4 - i * 0.85 >= 0.25;
+    const exp = (i) => 'position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 24px; padding: 28px 0; border-top: 1px solid #E7E5E2;' + (i === 3 ? ' border-bottom: 1px solid #E7E5E2;' : '') + ' opacity: ' + (on(i) ? 1 : 0) + '; transform: translateX(' + (on(i) ? 0 : 36) + 'px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.8,.2,1)';
+    const dot = (i) => 'position: absolute; left: -41px; top: 34px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; background: #F0E6E6; border: 3px solid #9E5A68; transform: scale(' + (on(i) ? 1 : 0) + '); transition: transform 0.45s cubic-bezier(.3,1.6,.5,1) 0.15s';
+    const stamp = (i) => 'padding: 4px 12px; border: 2px solid #9E5A68; border-radius: 999px; color: #9E5A68; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; transform: rotate(' + (on(i) ? -3 : -18) + 'deg) scale(' + (on(i) ? 1 : 1.6) + '); opacity: ' + (on(i) ? 1 : 0) + '; transition: transform 0.35s cubic-bezier(.3,1.4,.5,1) 0.35s, opacity 0.2s ease 0.35s';
+    const ptags = { 1: ['res', 'ui', 'mob'], 2: ['ui'], 3: ['res', 'ui'], 4: ['res'], 5: ['ui', 'mob'], 6: ['res'], 7: ['ui'], 8: ['ui', 'mob'] };
+    const all8 = [1, 2, 3, 4, 5, 6, 7, 8];
+    const fl = this.state.filter;
+    const vis = (n) => fl === 'all' || ptags[n].indexOf(fl) !== -1;
+    const visible = all8.filter(vis);
+    const chipOn = 'background: #262322; color: #FFFFFF; border-color: #262322';
+    const setF = (x) => () => { if (this.trackEl) this.trackEl.scrollLeft = 0; this.setState({ filter: x, page: 0 }); };
+    const perPage = mob ? 1 : 4;
+    const pages = Math.max(1, Math.ceil(visible.length / perPage));
+    const pg = Math.min(this.state.page, pages - 1);
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const goPage = (d) => () => { const el = this.trackEl; if (!el) return; el.scrollBy({ left: d * (el.clientWidth + (mob ? 14 : 20)), behavior: 'smooth' }); };
+    const openN = (n) => () => this.setState({ open: n });
+    const op = this.state.open;
+    const mq2 = this.state.mq2;
+    const reached = Math.round(mq2 * 15);
+    const mkOut = {};
+    for (let i = 1; i <= 15; i++) {
+      mkOut['mk' + i] = i <= reached ? 'opacity: 1; transform: translate(-50%, calc(-100% + 9px))' : 'opacity: 0; transform: translate(-50%, calc(-100% + 34px)) scale(0.88)';
+    }
+    const mi = this.state.mi, mdx = this.state.mdx, mdrag = this.state.mdrag, mdir = this.state.mdir;
+    const cOut = {};
+    for (let i = 1; i <= 15; i++) {
+      const off = i - 1 - mi;
+      let s;
+      if (off < 0) s = 'transform: translateX(' + (mdir * 140) + '%) rotate(' + (mdir * 18) + 'deg); opacity: 0; z-index: 40; pointer-events: none';
+      else if (off === 0) s = 'transform: translateX(' + mdx + 'px) rotate(' + (-2 + mdx / 18).toFixed(2) + 'deg); opacity: 1; z-index: 30' + (mdrag ? '; transition: none' : '');
+      else if (off === 1) s = 'transform: translateY(18px) scale(0.94) rotate(3deg); opacity: 1; z-index: 29; pointer-events: none';
+      else if (off === 2) s = 'transform: translateY(34px) scale(0.88) rotate(-3deg); opacity: 1; z-index: 28; pointer-events: none';
+      else s = 'transform: translateY(40px) scale(0.84); opacity: 0; z-index: 1; pointer-events: none';
+      cOut['c' + i] = s;
+    }
+    const goC = (d) => () => this.setState({ mi: (this.state.mi + d + 15) % 15, mdx: 0, mdir: d > 0 ? -1 : 1 });
+    return {
+      ...mkOut,
+      ...cOut,
+      mCountTxt: String(mi + 1).padStart(2, '0'),
+      mCaption: [
+        '“The very first one. Didn’t expect to win — and couldn’t stop after.”',
+        '“Round two, same result. Okay, maybe this wasn’t luck.”',
+        '“Three for three. Started trusting my research process a lot more.”',
+        '“First silver. Learned more from the judges’ notes than from any win.”',
+        '“Bronze, and a humbling reminder to sweat the small details.”',
+        '“Back at Caltex, back on top. Felt like a comeback.”',
+        '“October started strong — the first of a very busy month.”',
+        '“Second place, and a big lesson in tighter storytelling.”',
+        '“Third competition that month, and this one landed first.”',
+        '“First place at UI. Still feels a little surreal.”',
+        '“Sriwijaya, part one: first place.”',
+        '“Sriwijaya, part two: first again. Same campus, two trophies.”',
+        '“Silver at ITS. Tough room, worth every revision.”',
+        '“The tenth first place of the year. December treated me well.”',
+        '“The last one of the run — a good way to close the year.”'
+      ][mi],
+      mProg: 'height: 100%; width: ' + (((mi + 1) / 15) * 100).toFixed(1) + '%; background: #9E5A68; border-radius: 999px; transition: width 0.4s ease',
+      mPrevC: goC(-1), mNextC: goC(1),
+      mDown: (e) => { this.mStart = e.clientX; this.setState({ mdrag: true, mdx: 0 }); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} },
+      mMove: (e) => { if (!this.state.mdrag) return; this.setState({ mdx: e.clientX - this.mStart }); },
+      mUp: () => { if (!this.state.mdrag) return; const d = this.state.mdx; if (Math.abs(d) > 90) this.setState({ mdrag: false, mdx: 0, mdir: d > 0 ? 1 : -1, mi: (this.state.mi + 1) % 15 }); else if (Math.abs(d) < 6) this.setState({ mdrag: false, mdx: 0, mdir: -1, mi: (this.state.mi + 1) % 15 }); else this.setState({ mdrag: false, mdx: 0 }); },
+      mWheel: (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 20) return; const now = Date.now(); if (now - (this.mLast || 0) < 650) return; this.mLast = now; const d = e.deltaX > 0 ? 1 : -1; this.setState({ mi: (this.state.mi + d + 15) % 15, mdx: 0, mdir: d > 0 ? -1 : 1 }); },
+      msRef: (el) => { this.msEl = el; },
+      roadDash: 'stroke-dashoffset: ' + (1000 * (1 - mq2)).toFixed(1) + '; transition: stroke-dashoffset 0.4s ease-out',
+      mEnd: 'opacity: ' + (reached >= 15 ? 1 : 0),
+      countLabel: String(visible.length).padStart(2, '0') + (visible.length === 1 ? ' FILE' : ' FILES'),
+      fAll: setF('all'), fRes: setF('res'), fUi: setF('ui'), fMob: setF('mob'),
+      chipAll: fl === 'all' ? chipOn : '', chipRes: fl === 'res' ? chipOn : '', chipUi: fl === 'ui' ? chipOn : '', chipMob: fl === 'mob' ? chipOn : '',
+      card1: vis(1) ? '' : 'display: none', card2: vis(2) ? '' : 'display: none', card3: vis(3) ? '' : 'display: none', card4: vis(4) ? '' : 'display: none',
+      card5: vis(5) ? '' : 'display: none', card6: vis(6) ? '' : 'display: none', card7: vis(7) ? '' : 'display: none', card8: vis(8) ? '' : 'display: none',
+      open1: openN(1), open2: openN(2), open3: openN(3), open4: openN(4), open5: openN(5), open6: openN(6), open7: openN(7), open8: openN(8),
+      modalOpen: op > 0, m1: op === 1, m2: op === 2, m3: op === 3, m4: op === 4, m5: op === 5, m6: op === 6, m7: op === 7, m8: op === 8,
+      trackRef: (el) => { this.trackEl = el; },
+      onTrack: (e) => { const el = e && e.currentTarget; if (!el || !el.clientWidth) return; const p2 = Math.round(el.scrollLeft / (el.clientWidth + (mob ? 14 : 20))); if (p2 !== this.state.page) this.setState({ page: p2 }); },
+      prevPage: goPage(-1), nextPage: goPage(1),
+      pageLabel: pad2(pg + 1) + ' / ' + pad2(pages),
+      pageBar: 'height: 100%; width: ' + (((pg + 1) / pages) * 100).toFixed(1) + '%; background: #9E5A68; border-radius: 999px; transition: width 0.3s ease',
+      closeModal: () => this.setState({ open: 0 }),
+      stop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      nextFile: () => { const list = visible.length ? visible : all8; const i = list.indexOf(this.state.open); this.setState({ open: list[(i + 1) % list.length] }); },
+      doc1: mob || front === 1, doc2: mob || front === 2, doc3: mob || front === 3,
+      workStyle: mob ? 'position: relative; background: #FAFAFA' : 'position: relative; height: 2900px; background: #FAFAFA',
+      stickyStyle: mob ? 'box-sizing: border-box; padding: 80px 20px' : 'position: sticky; top: 0; height: min(100vh, 860px); min-height: 680px; overflow: hidden; box-sizing: border-box; padding: 48px 32px 40px',
+      expRef: (el) => { this.expEl = el; },
+      aboutRef: (el) => { this.aboutEl = el; },
+      aboutBack: 'position: absolute; top: 40px; right: 6px; bottom: 20px; left: 36px; background: #E8E6E3; border-radius: 20px; ' + rv(0.1, 'translateY(40px) rotate(0deg)', 'rotate(6deg)'),
+      aboutPhoto: 'position: relative; z-index: 1; background: #FAFAFA; padding: 16px 16px 22px; border-radius: 6px; box-shadow: 0 30px 60px rgba(38,35,34,0.16); display: flex; flex-direction: column; gap: 14px; transform-origin: 50% 0; ' + rv(0.25, 'translateY(-90px) rotate(-18deg)', 'rotate(-4deg)'),
+      aboutSticker: 'position: absolute; right: -12px; bottom: 0; z-index: 2; ' + rv(0.95, 'scale(0) rotate(-60deg)', 'rotate(10deg)'),
+      aboutT0: 'font-size: 13px; font-weight: 600; letter-spacing: 0.14em; color: #9E5A68; ' + rv(0.2, 'translateY(24px)'),
+      aboutT1: 'margin: 0; font-family: \'Fraunces\', serif; font-weight: 600; font-size: clamp(38px, 4.4vw, 58px); line-height: 1.05; letter-spacing: -0.015em; ' + rv(0.3, 'translateY(28px)'),
+      aboutT2: 'margin: 0; font-size: 18px; color: #44403D; ' + rv(0.45, 'translateY(24px)'),
+      aboutT3: 'margin: 0; font-size: 18px; color: #44403D; ' + rv(0.55, 'translateY(24px)'),
+      fact1: factBase + rv(0.7, 'translateY(24px) scale(0.94)'),
+      fact2: factBase + rv(0.8, 'translateY(24px) scale(0.94)'),
+      fact3: factBase + rv(0.9, 'translateY(24px) scale(0.94)'),
+      aboutCta: 'display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; ' + rv(1.0, 'translateY(20px)'),
+      expHead: 'flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px; opacity: ' + (q > 0.02 ? 1 : 0) + '; transform: translateY(' + (q > 0.02 ? 0 : 28) + 'px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2,.8,.2,1)',
+      expLine: 'position: absolute; left: 6px; top: 0; width: 2px; border-radius: 2px; background: #9E5A68; height: ' + (q * 100).toFixed(1) + '%; transition: height 0.4s ease-out',
+      exp1: exp(0), exp2: exp(1), exp3: exp(2), exp4: exp(3),
+      dot1: dot(0), dot2: dot(1), dot3: dot(2), dot4: dot(3),
+      stamp1: stamp(0), stamp2: stamp(1), stamp3: stamp(2), stamp4: stamp(3),
+      goto1: seg4(0), goto2: seg4(1), goto3: seg4(2),
+      workRef: (el) => { this.workEl = el; },
+      counter: 'FILE 00' + front + ' OF 003',
+      progressStyle: 'height: 100%; width: ' + (p * 100).toFixed(1) + '%; background: #9E5A68; border-radius: 999px',
+      stageStyle: 'display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; height: 100%',
+      leftP: paper + 'z-index: 2; border-radius: 10px 0 0 10px; transform-origin: right center; transform: rotateY(' + (-170 * (1 - uL)).toFixed(1) + 'deg)',
+      centerP: paper + 'z-index: 1; border-left: 1.5px dashed #DEDCD8; border-right: 1.5px dashed #DEDCD8; opacity: ' + (0.3 + 0.7 * c).toFixed(3) + '; transform: translateY(' + ((1 - c) * 30).toFixed(1) + 'px) scale(' + (0.96 + 0.04 * c).toFixed(3) + ')',
+      rightP: paper + 'z-index: 2; border-radius: 0 10px 10px 0; transform-origin: left center; transform: rotateY(' + (170 * (1 - uR)).toFixed(1) + 'deg)',
+      folder1: folder(1), folder2: folder(2), folder3: folder(3),
+      tab1: tab(1), tab2: tab(2), tab3: tab(3),
+      body1: body(1), body2: body(2), body3: body(3),
+      accent: this.props.accent ?? '#9E5A68',
+      flip: () => this.setState({ flipped: !this.state.flipped }),
+      innerStyle: 'position: relative; width: 100%; height: 100%; transition: transform 0.7s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; transform: rotateY(' + (flipped ? 180 : 0) + 'deg)'
+    };
+  }
+}
+
+DC.mount(Component, document.getElementById('app'), document.getElementById('dc-template'), { accent: '#9E5A68' });
+</script>
+</body>
+</html>
